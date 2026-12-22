@@ -6,7 +6,7 @@ class CategorySerializer(serializers.ModelSerializer):
         model=Category
         fields="__all__"
 
-class FoodSerializer(serializers.Modelserializer):
+class FoodSerializer(serializers.ModelSerializer):
     class Meta:
         model=Food
         fields="__all__"
