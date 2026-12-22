@@ -48,6 +48,14 @@ def food_detail(request,id):
     food_json_data=foodserializer_obj.data
     return Response(food_json_data)
 
-
+@api_view(['POST'])
+def add_food(request):
+    print(request.data)
+    foodserializer_obj=FoodSerializer(data=request.data)
+    print(foodserializer_obj.is_valid())
+    if foodserializer_obj.is_valid():
+        foodserializer_obj.save()
+        return Response("food is saved")
+    return Response(foodserializer_obj.errors)
 
     
