@@ -11,3 +11,12 @@ def all_category(request):
     category_json_data=categoryserializer_obj.data
     return Response(category_json_data)
 
+@api_view(['POST'])
+def add_category(request):
+    print(request.data)
+    categoryserializer_obj=CategorySerializer(data=request.data)
+    print(categoryserializer_obj.is_valid())
+    if categoryserializer_obj.is_valid():
+        categoryserializer_obj.save()
+        return Response("category saved")
+    return Response(categoryserializer_obj.errors)
