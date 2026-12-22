@@ -41,3 +41,13 @@ def all_foods(request):
     food_json_data=foodserializer_obj.data
     return Response(food_json_data)
 
+@api_view(['GET'])
+def food_detail(request,id):
+    food_obj=Food.objects.get(id=id)
+    foodserializer_obj=FoodSerializer(food_obj,many=False)
+    food_json_data=foodserializer_obj.data
+    return Response(food_json_data)
+
+
+
+    
