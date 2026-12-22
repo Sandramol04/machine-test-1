@@ -34,5 +34,10 @@ def update_category(request,id):
     return Response(categoryserializer_obj.errors)
 
 
-
+@api_view(['GET'])
+def all_foods(request):
+    food_obj=Food.objects.all()
+    foodserializer_obj=FoodSerializer(food_obj,many=True)
+    food_json_data=foodserializer_obj.data
+    return Response(food_json_data)
 
