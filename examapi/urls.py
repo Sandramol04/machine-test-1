@@ -16,7 +16,17 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from examapp import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('all_category',views.all_category),
+    path('add_category',views.add_category),
+    path('update_category/<int:id>',views.update_category),
+    path('add_foods',views.all_foods),
+    path('food_detail/<int:id>',views.food_detail),
+    path('add_food',views.add_food),
+    path('update_food/<int:id>',views.update_food)
+
+
 ]
